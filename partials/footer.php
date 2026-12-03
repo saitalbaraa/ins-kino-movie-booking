@@ -1,0 +1,1 @@
+<footer class='p-3 bg-dark text-white mt-5'>© INS-KINO</footer>

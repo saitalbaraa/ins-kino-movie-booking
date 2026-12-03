@@ -1,0 +1,33 @@
+/* Shared stylesheet for INS-KINO */
+body { font-family: "Segoe UI", Arial, sans-serif; }
+
+.hero {
+    min-height: 60vh;
+    display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(rgba(0,0,0,.6), rgba(0,0,0,.85)), url('../images/cinema-bg.jpg') center/cover no-repeat;
+}
+
+.movie-card {
+    background: #1c1c1c;
+    border: 1px solid #333;
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+.movie-card:hover { transform: translateY(-6px); box-shadow: 0 10px 25px rgba(255,193,7,.25); }
+.movie-card img { aspect-ratio: 2 / 3; object-fit: cover; }
+
+/* Seat map */
+.seat {
+    width: 42px; height: 42px; margin: 4px;
+    border-radius: 8px 8px 4px 4px;
+    border: none; font-size: .75rem; font-weight: 600;
+    background: #6c757d; color: #fff; cursor: pointer;
+}
+.seat:hover:not(.taken) { background: #adb5bd; color: #000; }
+.seat.selected, .seat.selected:hover { background: #ffc107; color: #000; }
+.seat.taken { background: #dc3545; cursor: not-allowed; opacity: .7; }
+.screen-bar { height: 8px; width: 70%; margin: 0 auto 1.5rem; border-radius: 50%; background: #ffc107; box-shadow: 0 6px 18px rgba(255,193,7,.6); }
+
+@media (max-width: 576px) {
+    #seat-grid { width: 100% !important; }
+    .seat { width: 34px; height: 34px; margin: 2px; }
+}
